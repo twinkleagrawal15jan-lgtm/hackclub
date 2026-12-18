@@ -12,6 +12,7 @@ const app = new App({
     signingSecret: process.env.SLACK_SIGNING_SECRET!,
 });
 
+(async()=>{
     //welcome message
     app.event('member_joined_channel',async ({event,say})=>{
         if(event.channel=== process.env.CHANNEL_ID!){
@@ -45,4 +46,7 @@ const app = new App({
       await ack();
       await respond(`${command.text} Meow!`);
     });
-
+    
+    await app.start(process.env.PORT || 3000);
+    app.logger.info('Your Slack bot is running');
+})();
